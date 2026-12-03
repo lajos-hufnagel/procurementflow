@@ -13,6 +13,12 @@ npx playwright install chromium
 
 Unter Linux installiert `npx playwright install --with-deps chromium` auch die benötigten Systembibliotheken. SAPUI5 wird im Browser von `ui5.sap.com` geladen; die UI-Prüfungen benötigen eine Internetverbindung.
 
+## TypeScript im Editor
+
+`app/cockpit/tsconfig.json` erweitert die gemeinsame UI5-Konfiguration `tsconfig.ui.json`. Der Editor findet damit automatisch die UI5-Typen und die lokalen Moduldeklarationen für die Cockpit-Dateien. Die Konfiguration im Projektstamm ist weiterhin für das CAP-Backend zuständig.
+
+Vor dem Öffnen der TypeScript-Dateien `npm ci` ausführen; die benötigten Typdefinitionen sind Entwicklungsabhängigkeiten. Falls VS Code nach der Installation noch alte Fehler meldet, über die Befehlspalette **TypeScript: Restart TS Server** ausführen. **TypeScript: Go to Project Configuration** zeigt für einen Cockpit-Controller auf `app/cockpit/tsconfig.json`.
+
 ## Gemeinsamer Check
 
 ```sh
